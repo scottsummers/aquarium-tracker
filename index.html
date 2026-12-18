@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Aquarium Tracker demo — chemical dosing lookup, unit conversions, water-quality metrics and data-driven insights." />
+  <meta name="theme-color" content="#0b4f6c" />
+  <title>Aquarium Tracker · Demo</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b6e8c'/%3E%3Cpath d='M14 34c8-12 22-14 32-4l6-6v20l-6-6c-10 10-24 8-32-4z' fill='%23fff'/%3E%3Ccircle cx='24' cy='32' r='2.5' fill='%230b6e8c'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0b6e8c"/><path d="M14 34c8-12 22-14 32-4l6-6v20l-6-6c-10 10-24 8-32-4z" fill="#fff"/><circle cx="24" cy="32" r="2.5" fill="#0b6e8c"/><circle cx="46" cy="16" r="3" fill="#bfe9f5"/><circle cx="54" cy="10" r="2" fill="#bfe9f5"/></svg>
+      <div>
+        <h1>Aquarium Tracker</h1>
+        <p class="tagline">Dosing · Conversions · Water metrics · Insights</p>
+      </div>
+      <span class="demo-pill" title="Demo app — data stays in your browser">Demo</span>
+    </div>
+    <div class="tank-controls">
+      <label class="sr-only" for="tank-select">Active tank</label>
+      <select id="tank-select" class="tank-select"></select>
+      <button class="btn ghost" id="btn-manage-tanks" type="button">Tanks &amp; data</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button role="tab" class="tab active" data-tab="dashboard" aria-selected="true" type="button"><span class="tab-ico">📊</span> Dashboard &amp; Insights</button>
+    <button role="tab" class="tab" data-tab="chemicals" aria-selected="false" type="button"><span class="tab-ico">🧪</span> Chemicals &amp; Dosing</button>
+    <button role="tab" class="tab" data-tab="converter" aria-selected="false" type="button"><span class="tab-ico">🔄</span> Unit Converter</button>
+    <button role="tab" class="tab" data-tab="metrics" aria-selected="false" type="button"><span class="tab-ico">📈</span> Water Metrics &amp; Logs</button>
+  </nav>
+
+  <main>
+    <!-- DASHBOARD -->
+    <section id="panel-dashboard" class="panel" role="tabpanel">
+      <div class="tank-hero card" id="tank-hero"></div>
+      <div class="grid-2">
+        <div class="card" id="health-card"></div>
+        <div class="card">
+          <div class="card-head"><h2>Recommendations</h2><span class="muted small" id="insight-count"></span></div>
+          <div id="insights-list" class="insights"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <h2>Trends</h2>
+          <div class="param-switch" id="dash-param-switch" role="group" aria-label="Chart parameter"></div>
+        </div>
+        <div id="dash-chart" class="chart"></div>
+        <p class="muted small">Shaded band = target range for this tank. Dashed lines = water changes. Hover or tap the chart for values.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head"><h2>Latest readings</h2><button class="btn small" data-goto="metrics" type="button">Log a test</button></div>
+          <div id="latest-grid" class="latest-grid"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>Recent activity</h2><button class="btn small" data-goto="metrics" type="button">All logs</button></div>
+          <ul id="recent-activity" class="timeline"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHEMICALS -->
+    <section id="panel-chemicals" class="panel" role="tabpanel" hidden>
+      <div class="safety-banner" role="note">⚠️ <strong>Always verify against your bottle label.</strong> Rates come from manufacturer pages (linked on each card) and can change with reformulations.</div>
+      <div class="chem-layout">
+        <div class="card chem-list-card">
+          <div class="card-head"><h2>Chemical catalog</h2><span class="muted small" id="chem-count"></span></div>
+          <div class="search-row">
+            <input type="search" id="chem-search" placeholder="Search brand, product or use… e.g. Prime, fertilizer" aria-label="Search chemicals" autocomplete="off" />
+            <select id="chem-category" aria-label="Filter by category"><option value="">All categories</option></select>
+          </div>
+          <label class="check small"><input type="checkbox" id="chem-mine" /> Show only my chemicals for this tank</label>
+          <ul id="chem-list" class="chem-list" aria-label="Chemicals"></ul>
+          <div class="custom-entry">
+            <p class="small"><strong>Not in the catalog?</strong></p>
+            <button class="btn secondary full" id="btn-custom" type="button">Pull / Parse custom dosing</button>
+          </div>
+        </div>
+        <div class="chem-detail" id="chem-detail"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>My chemicals for <span id="inv-tank-name"></span></h2></div>
+        <div id="inventory" class="inventory"></div>
+      </div>
+    </section>
+
+    <!-- CONVERTER -->
+    <section id="panel-converter" class="panel" role="tabpanel" hidden>
+      <div class="card">
+        <div class="card-head"><h2>Unit converter</h2></div>
+        <div class="conv-cats" id="conv-cats" role="tablist" aria-label="Conversion category"></div>
+        <div class="conv-grid">
+          <div class="field"><label for="conv-value">Value</label><input type="number" id="conv-value" step="any" value="1" inputmode="decimal" /></div>
+          <div class="field"><label for="conv-from">From</label><select id="conv-from"></select></div>
+          <button class="btn ghost swap" id="conv-swap" type="button" title="Swap units" aria-label="Swap units">⇄</button>
+          <div class="field"><label for="conv-to">To</label><select id="conv-to"></select></div>
+        </div>
+        <div class="conv-options" id="conv-options"></div>
+        <div class="conv-result" id="conv-result" aria-live="polite"></div>
+        <div class="conv-all" id="conv-all"></div>
+        <p class="muted small" id="conv-note"></p>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>Dosing ratio calculator</h2></div>
+        <p class="muted small">Label says <em>[amount] [unit]</em> per <em>[reference volume]</em> → how much for my tank?</p>
+        <div class="ratio-grid">
+          <div class="field"><label for="r-amt">Label amount</label><input type="number" id="r-amt" step="any" value="5" inputmode="decimal" /></div>
+          <div class="field"><label for="r-amt-unit">Unit</label><select id="r-amt-unit"></select></div>
+          <div class="ratio-per">per</div>
+          <div class="field"><label for="r-ref">Reference volume</label><input type="number" id="r-ref" step="any" value="50" inputmode="decimal" /></div>
+          <div class="field"><label for="r-ref-unit">Unit</label><select id="r-ref-unit"></select></div>
+        </div>
+        <div class="ratio-grid">
+          <div class="field"><label for="r-tank">My tank / water volume</label><input type="number" id="r-tank" step="any" value="40" inputmode="decimal" /></div>
+          <div class="field"><label for="r-tank-unit">Unit</label><select id="r-tank-unit"></select></div>
+          <div class="field"><label for="r-out">Show result in</label><select id="r-out"></select></div>
+          <button class="btn secondary" id="r-use-tank" type="button">Use active tank</button>
+        </div>
+        <div class="conv-result" id="ratio-result" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- METRICS -->
+    <section id="panel-metrics" class="panel" role="tabpanel" hidden>
+      <div class="card">
+        <div class="card-head">
+          <h2>Parameter trends · <span id="metrics-tank-name"></span></h2>
+          <div class="param-switch" id="metrics-param-switch" role="group" aria-label="Chart parameter"></div>
+        </div>
+        <div id="metrics-chart" class="chart"></div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head"><h2 id="log-form-title">Log a water test</h2></div>
+          <form id="log-form" class="log-form" novalidate>
+            <input type="hidden" id="log-id" />
+            <div class="form-row">
+              <div class="field"><label for="log-date">Date</label><input type="date" id="log-date" required /></div>
+              <div class="field"><label for="log-time">Time</label><input type="time" id="log-time" /></div>
+            </div>
+            <div class="param-inputs" id="param-inputs"></div>
+            <div class="field"><label for="log-notes">Notes</label><input type="text" id="log-notes" placeholder="e.g. after water change, new fish added" /></div>
+            <div class="btn-row">
+              <button class="btn primary" type="submit" id="log-save">Save test</button>
+              <button class="btn ghost" type="button" id="log-cancel" hidden>Cancel edit</button>
+            </div>
+          </form>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>Log maintenance</h2></div>
+          <form id="maint-form" class="log-form" novalidate>
+            <div class="form-row">
+              <div class="field"><label for="maint-type">Type</label>
+                <select id="maint-type">
+                  <option value="water_change">Water change</option>
+                  <option value="filter">Filter maintenance</option>
+                  <option value="dose">Chemical dose</option>
+                  <option value="equipment">Equipment check</option>
+                  <option value="livestock">Livestock / plant note</option>
+                </select></div>
+              <div class="field"><label for="maint-date">Date</label><input type="date" id="maint-date" required /></div>
+            </div>
+            <div class="form-row" id="maint-extra">
+              <div class="field" id="maint-pct-field"><label for="maint-pct">Water changed (%)</label><input type="number" id="maint-pct" min="0" max="100" step="1" value="25" /></div>
+              <div class="field" id="maint-chem-field" hidden><label for="maint-chem">Chemical &amp; amount</label><input type="text" id="maint-chem" placeholder="e.g. Seachem Prime 2 mL" /></div>
+            </div>
+            <div class="field"><label for="maint-notes">Notes</label><input type="text" id="maint-notes" placeholder="Optional details" /></div>
+            <div class="btn-row"><button class="btn primary" type="submit">Add to timeline</button></div>
+          </form>
+          <hr class="sep" />
+          <h3 class="sub">Target ranges for this tank</h3>
+          <div id="targets-editor" class="targets-editor"></div>
+          <div class="btn-row"><button class="btn secondary" id="btn-save-targets" type="button">Save targets</button><button class="btn ghost" id="btn-reset-targets" type="button">Reset to defaults</button></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>History</h2>
+          <div class="seg" role="group" aria-label="History filter">
+            <button class="seg-btn active" data-hist="all" type="button">All</button>
+            <button class="seg-btn" data-hist="tests" type="button">Tests</button>
+            <button class="seg-btn" data-hist="maint" type="button">Maintenance</button>
+          </div>
+        </div>
+        <div class="table-wrap"><table class="history" id="history-table"></table></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Aquarium Tracker demo · Runs entirely in your browser — data is saved in localStorage only. <a href="https://github.com/scottsummers/aquarium-tracker">Source &amp; AI build guide on GitHub</a></p>
+  </footer>
+
+  <!-- Tanks & data dialog -->
+  <dialog id="dlg-tanks" class="dlg">
+    <form method="dialog" class="dlg-head"><h2>Tanks &amp; data</h2><button class="icon-btn" value="close" aria-label="Close">✕</button></form>
+    <div class="dlg-body">
+      <h3 class="sub">Your tanks</h3>
+      <ul id="tank-list" class="tank-list"></ul>
+      <details class="add-tank">
+        <summary>＋ Add a tank</summary>
+        <form id="tank-form" class="log-form">
+          <input type="hidden" id="tf-id" />
+          <div class="form-row">
+            <div class="field"><label for="tf-name">Name</label><input type="text" id="tf-name" required placeholder="e.g. Living room 55" /></div>
+            <div class="field"><label for="tf-type">Type</label><select id="tf-type"></select></div>
+          </div>
+          <div class="form-row">
+            <div class="field"><label for="tf-vol">Volume</label><input type="number" id="tf-vol" step="any" min="0" value="20" /></div>
+            <div class="field"><label for="tf-vol-unit">Unit</label><select id="tf-vol-unit"><option value="gal_us">US gallons</option><option value="gal_uk">UK gallons</option><option value="L">Liters</option></select></div>
+          </div>
+          <div class="field"><label for="tf-dims">Dimensions</label><input type="text" id="tf-dims" placeholder='e.g. 36" × 18" × 16"' /></div>
+          <div class="field"><label for="tf-notes">Notes</label><input type="text" id="tf-notes" placeholder="Livestock, lighting, filtration…" /></div>
+          <div class="btn-row"><button class="btn primary" type="submit" id="tf-save">Save tank</button></div>
+        </form>
+      </details>
+      <h3 class="sub">Data</h3>
+      <div class="btn-row wrap">
+        <button class="btn secondary" id="btn-export" type="button">⬇ Export JSON</button>
+        <button class="btn secondary" id="btn-import" type="button">⬆ Import JSON</button>
+        <input type="file" id="import-file" accept="application/json,.json" hidden />
+        <button class="btn secondary" id="btn-fresh" type="button">Start fresh (empty tank)</button>
+        <button class="btn ghost" id="btn-reset-demo" type="button">Reset demo data</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Custom dosing dialog -->
+  <dialog id="dlg-custom" class="dlg wide">
+    <form method="dialog" class="dlg-head"><h2>Pull / Parse custom dosing</h2><button class="icon-btn" value="close" aria-label="Close">✕</button></form>
+    <div class="dlg-body">
+      <p class="small">For chemicals not in the catalog: look up the manufacturer's directions, then paste a sentence from the bottle or web page. The parser extracts the dosing rule and calculates your tank's dose.</p>
+      <div class="field"><label for="custom-query">Product name</label><input type="text" id="custom-query" placeholder="e.g. brand + product" /></div>
+      <div class="lookup-links" id="lookup-links"></div>
+      <div class="field"><label for="label-text">Paste label text</label>
+        <textarea id="label-text" rows="3" placeholder="e.g. Use 1 capful (5 mL) for each 50 US gallons"></textarea></div>
+      <div class="chips" id="label-examples"></div>
+      <div id="parse-result" class="parse-result" aria-live="polite"></div>
+      <div class="form-row" id="custom-manual">
+        <div class="field"><label for="c-amt">Amount</label><input type="number" id="c-amt" step="any" /></div>
+        <div class="field"><label for="c-amt-unit">Unit</label><select id="c-amt-unit"></select></div>
+        <div class="field"><label for="c-per">Per volume</label><input type="number" id="c-per" step="any" /></div>
+        <div class="field"><label for="c-per-unit">Unit</label><select id="c-per-unit"></select></div>
+      </div>
+      <div class="form-row">
+        <div class="field"><label for="c-name">Save as</label><input type="text" id="c-name" placeholder="Product name" /></div>
+        <div class="field"><label for="c-freq">Frequency (optional)</label><input type="text" id="c-freq" placeholder="e.g. weekly" /></div>
+      </div>
+      <div id="custom-dose" class="conv-result"></div>
+      <div class="btn-row wrap">
+        <button class="btn primary" id="btn-save-custom" type="button">Save to my chemicals</button>
+        <button class="btn secondary" id="btn-log-custom" type="button">Log dose now</button>
+      </div>
+      <p class="muted small">⚠️ Always verify against your bottle label.</p>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <noscript><p style="padding:1rem">This demo needs JavaScript enabled.</p></noscript>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

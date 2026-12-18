@@ -1,0 +1,916 @@
+{
+  "version": 1,
+  "disclaimer": "Dosing rates were transcribed from manufacturer pages (linked per product) in December 2026. Formulations and labels change — always verify against your bottle label.",
+  "chemicals": [
+    {
+      "id": "seachem-prime",
+      "brand": "Seachem",
+      "name": "Prime",
+      "category": "Water Conditioners",
+      "form": "liquid",
+      "waterTypes": [
+        "freshwater",
+        "saltwater",
+        "brackish"
+      ],
+      "rates": [
+        {
+          "id": "standard",
+          "label": "Standard dose",
+          "amount": 5,
+          "amountUnit": "mL",
+          "perVolume": 50,
+          "perVolumeUnit": "gal_us",
+          "labelText": "Use 1 capful (5 mL) for each 200 L (50 US gallons) of new water.",
+          "isDefault": true
+        },
+        {
+          "id": "emergency",
+          "label": "Emergency (up to 5× — detoxify nitrite/ammonia)",
+          "amount": 25,
+          "amountUnit": "mL",
+          "perVolume": 50,
+          "perVolumeUnit": "gal_us",
+          "labelText": "To detoxify nitrite in an emergency, up to 5 times normal dose may be used."
+        }
+      ],
+      "frequency": "With every water change / when adding new tap water",
+      "basis": "new_water",
+      "notes": "May be added directly to the aquarium (dose on aquarium volume). Double dose is safe for exceptionally high chloramine. A half dose is suggested if temperature is above 30 °C (86 °F) and chlorine/ammonia are low. Each cap thread ≈ 1 mL.",
+      "sourceUrl": "https://www.seachem.com/prime.php"
+    },
+    {
+      "id": "seachem-stability",
+      "brand": "Seachem",
+      "name": "Stability",
+      "category": "Beneficial Bacteria",
+      "form": "liquid",
+      "waterTypes": [
+        "freshwater",
+        "saltwater",
+        "brackish"
+      ],
+      "rates": [
+        {
+          "id": "day1",
+          "label": "New aquarium — first day",
+          "amount": 5,
+          "amountUnit": "mL",
+          "perVolume": 10,
+          "perVolumeUnit": "gal_us",
+          "labelText": "Use 1 capful (5 mL) for each 40 L (10 US gallons) on the first day with a new aquarium."
+        },
+        {
+          "id": "daily7",
+          "label": "New aquarium — daily for 7 days",
+          "amount": 5,
+          "amountUnit": "mL",
+          "perVolume": 20,
+          "perVolumeUnit": "gal_us",
+          "labelText": "Then use 1 capful for each 80 L (20 US gallons) daily for 7 days."
+        },
+        {
+          "id": "maintenance",
+          "label": "Maintenance (monthly / water change / new fish)",
+          "amount": 5,
+          "amountUnit": "mL",
+          "perVolume": 20,
+          "perVolumeUnit": "gal_us",
+          "labelText": "For optimum biofilter performance use 1 capful for each 80 L (20 US gallons) once a month or with each water change…",
+          "isDefault": true
+        }
+      ],
+      "frequency": "Monthly, with each water change, or when adding new fish / medicating",
+      "basis": "tank",
+      "notes": "Shake well. Turn off UV/ozone while dosing (7 days when cycling, or at least 24 h otherwise).",
+      "sourceUrl": "https://www.seachem.com/stability.php"
+    },
+    {
+      "id": "api-stress-coat",
+      "brand": "API",
+      "name": "Stress Coat",
+      "category": "Water Conditioners",
+      "form": "liquid",
+      "waterTypes": [
+        "freshwater",
+        "saltwater"
+      ],
+      "rates": [
+        {
+          "id": "standard",
+          "label": "Standard dose",
+          "amount": 5,
+          "amountUnit": "mL",
+          "perVolume": 10,
+          "perVolumeUnit": "gal_us",
+          "labelText": "Add 5 ml per 10 gallons of aquarium water.",
+          "isDefault": true
+        },
+        {
+          "id": "double",
+          "label": "Double dose (replace slime coat / damaged fins)",
+          "amount": 10,
+          "amountUnit": "mL",
+          "perVolume": 10,
+          "perVolumeUnit": "gal_us",
+          "labelText": "Double the dose to replace slime coat and to repair damaged skin and fins."
+        }
+      ],
+      "frequency": "When setting up, adding or changing water, or adding new fish",
+      "basis": "new_water",
+      "notes": "Not recommended with a protein skimmer.",
+      "sourceUrl": "https://apifishcare.com/product/stress-coat"
+    },
+    {
+      "id": "api-tap-water-conditioner",
+      "brand": "API",
+      "name": "Tap Water Conditioner",
+      "category": "Water Conditioners",
+      "form": "liquid",
+      "waterTypes": [
+        "freshwater",
+        "saltwater"
+      ],
+      "rates": [
+        {
+          "id": "chlorine",
+          "label": "Chlorine & heavy metals",
+          "amount": 1,
+          "amountUnit": "mL",
+          "perVolume": 10,
+          "perVolumeUnit": "gal_us",
+          "labelText": "To remove chlorine and detoxify heavy metals: Add 1mL for each 10 U.S. gallons (38L) of tap water.",
+          "isDefault": true
+        },
+        {
+          "id": "chloramine",
+          "label": "Chloramine",
+          "amount": 5,
+          "amountUnit": "mL",
+          "perVolume": 30,
+          "perVolumeUnit": "gal_us",
+          "labelText": "To detoxify chloramines: Add 5mL for each 30 U.S. gallons (114L) of tap water."
+        }
+      ],
+      "frequency": "When setting up, adding or changing water",
+      "basis": "new_water",
+      "notes": "Safe for fresh and salt water.",
+      "sourceUrl": "https://www.apifishcare.com/products/api-tap-water-conditioner-aquarium-water-conditioner"
+    },
+    {
+      "id": "fritz-complete",
+      "brand": "Fritz",
+      "name": "Fritz Complete",
+      "category": "Water Conditioners",
+      "form": "liquid",
+      "waterTypes": [
+        "freshwater",
+        "saltwater"
+      ],
+      "rates": [
+        {
+          "id": "standard",
+          "label": "Standard dose",
+          "amount": 5,
+          "amountUnit": "mL",
+          "perVolume": 50,
+          "perVolumeUnit": "gal_us",
+          "labelText": "Add 1 tsp (5 mL) per 50 U.S. Gallons (189 L) of water",
+          "isDefault": true
+        }
+      ],
+      "frequency": "With water changes / when treating ammonia",
+      "basis": "new_water",
+      "notes": "For very high ammonia, dose may be increased or repeated up to 5× within 24 h. Use a salicylate-type ammonia test while using Complete. Use total system volume.",
+      "sourceUrl": "https://fritzaquatics.com/products/fritz-complete"
+    },
+    {
+      "id": "api-quick-start",
+      "brand": "API",
+      "name": "Quick Start",
+      "category": "Beneficial Bacteria",
+      "form": "liquid",
+      "waterTypes": [
+        "freshwater",
+        "saltwater"
+      ],
+      "rates": [
+        {
+          "id": "fresh",
+          "label": "Freshwater",
+          "amount": 10,
+          "amountUnit": "mL",
+          "perVolume": 10,
+          "perVolumeUnit": "gal_us",
+          "labelText": "Shake well, then add 2 tsp. (10 ml) per 10 gallons (38 L) of water.",
+          "isDefault": true
+        },
+        {
+          "id": "salt",
+          "label": "Saltwater (double dose)",
+          "amount": 20,
+          "amountUnit": "mL",
+          "perVolume": 10,
+          "perVolumeUnit": "gal_us",
+          "labelText": "For saltwater aquariums, double the dose."
+        }
+      ],
+      "frequency": "New tanks, after water changes or filter cleaning, after medicating, or when ammonia/nitrite are detected",
+      "basis": "tank",
+      "notes": "Shake well before use.",
+      "sourceUrl": "https://apifishcare.com/product/quick-start"
+    },
+    {
+      "id": "api-stress-zyme",
+      "brand": "API",
+      "name": "Stress Zyme",
+      "category": "Beneficial Bacteria",
+      "form": "liquid",
+      "waterTypes": [
+        "freshwater",
+        "saltwater"
+      ],
+      "rates": [
+        {
+          "id": "weekly",
+          "label": "Weekly maintenance",
+          "amount": 5,
+          "amountUnit": "mL",
+          "perVolume": 10,
+          "perVolumeUnit": "gal_us",
+          "labelText": "Using dosing cap on bottle, add 5 ml per 10 gallons (38 L) of water.",
+          "isDefault": true
+        },
+        {
+          "id": "startup",
+          "label": "New aquarium start-up (double)",
+          "amount": 10,
+          "amountUnit": "mL",
+          "perVolume": 10,
+          "perVolumeUnit": "gal_us",
+          "labelText": "For new aquariums and to help boost the biological filter, double the dose at start-up and use for 2 additional weeks."
+        }
+      ],
+      "frequency": "Weekly",
+      "basis": "tank",
+      "notes": "Shake well.",
+      "sourceUrl": "https://www.apifishcare.com/products/api-stress-zyme-freshwater-and-saltwater-aquarium-cleaning-solution"
+    },
+    {
+      "id": "fritzzyme-7",
+      "brand": "Fritz",
+      "name": "FritzZyme 7",
+      "category": "Beneficial Bacteria",
+      "form": "liquid",
+      "waterTypes": [
+        "freshwater"
+      ],
+      "rates": [
+        {
+          "id": "new",
+          "label": "New systems",
+          "amount": 119,
+          "amountUnit": "mL",
+          "perVolume": 10,
+          "perVolumeUnit": "gal_us",
+          "labelText": "Add 4 oz (119 mL / ½ cup) per 10 US gallons (38 L)"
+        },
+        {
+          "id": "maintenance",
+          "label": "Maintenance",
+          "amount": 30,
+          "amountUnit": "mL",
+          "perVolume": 10,
+          "perVolumeUnit": "gal_us",
+          "labelText": "Add 1 oz (30 mL) per 10 US gallons (38 L)",
+          "isDefault": true
+        }
+      ],
+      "frequency": "Maintenance as needed: new livestock, replacing filter media, after medication",
+      "basis": "tank",
+      "notes": "Remove chlorine/chloramine first. Discontinue UV before and 4 days after each application. Live product — do not freeze or overheat.",
+      "sourceUrl": "https://fritzaquatics.com/products/fritzzyme-7"
+    },
+    {
+      "id": "brightwell-microbacter7",
+      "brand": "Brightwell Aquatics",
+      "name": "MicroBacter7",
+      "category": "Beneficial Bacteria",
+      "form": "liquid",
+      "waterTypes": [
+        "freshwater",
+        "saltwater"
+      ],
+      "rates": [
+        {
+          "id": "startup",
+          "label": "First 2 weeks / new aquaria / high-nutrient",
+          "amount": 5,
+          "amountUnit": "mL",
+          "perVolume": 25,
+          "perVolumeUnit": "gal_us",
+          "labelText": "add 5 ml (1 capful) per 25 US-gallons (94.6 L) [≈4 drops per gallon (3.8 L)] of aquarium water daily for the first two weeks of use"
+        },
+        {
+          "id": "maintenance",
+          "label": "Stable, low-nutrient systems (weekly)",
+          "amount": 5,
+          "amountUnit": "mL",
+          "perVolume": 50,
+          "perVolumeUnit": "gal_us",
+          "labelText": "5 ml (1 capful) of MicrōBacter7 per 50 US-gallons (189.3 L) [≈2 drops per gallon (3.8 L)] of aquarium water no more than once each week",
+          "isDefault": true
+        }
+      ],
+      "frequency": "Weekly for stable low-nutrient systems (or 1 mL per 50 US gal daily)",
+      "basis": "tank",
+      "notes": "Turn protein skimming and UV off for 4 hours after dosing. Do not exceed 1 mL per 25 US gallons per day.",
+      "sourceUrl": "https://www.brightwellaquatics.com/products/microbacter7t.php"
+    },
+    {
+      "id": "seachem-flourish",
+      "brand": "Seachem",
+      "name": "Flourish",
+      "category": "Planted Fertilizers",
+      "form": "liquid",
+      "waterTypes": [
+        "freshwater"
+      ],
+      "rates": [
+        {
+          "id": "standard",
+          "label": "Standard dose",
+          "amount": 5,
+          "amountUnit": "mL",
+          "perVolume": 60,
+          "perVolumeUnit": "gal_us",
+          "labelText": "Use 1 capful (5 mL) for each 250 L (60 US gallons) once or twice a week.",
+          "isDefault": true
+        }
+      ],
+      "frequency": "Once or twice a week",
+      "basis": "tank",
+      "notes": "When used with Flourish Trace, dose on alternate days. Each cap thread ≈ 1 mL.",
+      "sourceUrl": "https://www.seachem.com/flourish.php"
+    },
+    {
+      "id": "seachem-flourish-excel",
+      "brand": "Seachem",
+      "name": "Flourish Excel",
+      "category": "Planted Fertilizers",
+      "form": "liquid",
+      "waterTypes": [
+        "freshwater"
+      ],
+      "rates": [
+        {
+          "id": "initial",
+          "label": "Initial use / after major (> 40%) water change",
+          "amount": 5,
+          "amountUnit": "mL",
+          "perVolume": 10,
+          "perVolumeUnit": "gal_us",
+          "labelText": "On initial use or after a major (> 40%) water change, use 1 capful (5 mL) for every 40 L (10 US gallons)."
+        },
+        {
+          "id": "maintenance",
+          "label": "Maintenance",
+          "amount": 5,
+          "amountUnit": "mL",
+          "perVolume": 50,
+          "perVolumeUnit": "gal_us",
+          "labelText": "Thereafter use 1 capful for every 200 L (50 US gallons) daily or every other day.",
+          "isDefault": true
+        }
+      ],
+      "frequency": "Daily or every other day",
+      "basis": "tank",
+      "notes": "Liquid carbon source. Each cap thread ≈ 1 mL.",
+      "sourceUrl": "https://www.seachem.com/flourish-excel.php"
+    },
+    {
+      "id": "seachem-flourish-iron",
+      "brand": "Seachem",
+      "name": "Flourish Iron",
+      "category": "Planted Fertilizers",
+      "form": "liquid",
+      "waterTypes": [
+        "freshwater"
+      ],
+      "rates": [
+        {
+          "id": "standard",
+          "label": "Standard dose",
+          "amount": 5,
+          "amountUnit": "mL",
+          "perVolume": 50,
+          "perVolumeUnit": "gal_us",
+          "labelText": "Use 1 capful (5 mL) for each 200 L (50 US gallons) or as required to maintain about 0.10 mg/L iron.",
+          "isDefault": true
+        }
+      ],
+      "frequency": "Regularly (often daily), as needed to hold ~0.10 mg/L iron",
+      "basis": "tank",
+      "notes": "Standard dose raises iron by about 0.25 mg/L. Test within 30 minutes because iron is used quickly.",
+      "sourceUrl": "https://seachem.com/flourish-iron.php"
+    },
+    {
+      "id": "seachem-flourish-trace",
+      "brand": "Seachem",
+      "name": "Flourish Trace",
+      "category": "Planted Fertilizers",
+      "form": "liquid",
+      "waterTypes": [
+        "freshwater"
+      ],
+      "rates": [
+        {
+          "id": "standard",
+          "label": "Standard dose",
+          "amount": 5,
+          "amountUnit": "mL",
+          "perVolume": 20,
+          "perVolumeUnit": "gal_us",
+          "labelText": "Use 1 capful (5 mL) for every 80 L (20 US gallons) twice a week.",
+          "isDefault": true
+        }
+      ],
+      "frequency": "Twice a week",
+      "basis": "tank",
+      "notes": "When used with Flourish, dose on alternate days.",
+      "sourceUrl": "https://www.seachem.com/flourish-trace.php"
+    },
+    {
+      "id": "api-leaf-zone",
+      "brand": "API",
+      "name": "Leaf Zone",
+      "category": "Planted Fertilizers",
+      "form": "liquid",
+      "waterTypes": [
+        "freshwater"
+      ],
+      "rates": [
+        {
+          "id": "standard",
+          "label": "Weekly dose",
+          "amount": 5,
+          "amountUnit": "mL",
+          "perVolume": 10,
+          "perVolumeUnit": "gal_us",
+          "labelText": "Use the dosing cap on the bottle to add 5 ml per 10 gallons (38 L) of aquarium water. Dose weekly.",
+          "isDefault": true
+        }
+      ],
+      "frequency": "Weekly",
+      "basis": "tank",
+      "notes": "For freshwater aquariums containing fish and plants.",
+      "sourceUrl": "https://apifishcare.com/product/leaf-zone"
+    },
+    {
+      "id": "aco-easy-green",
+      "brand": "Aquarium Co-Op",
+      "name": "Easy Green",
+      "category": "Planted Fertilizers",
+      "form": "liquid",
+      "waterTypes": [
+        "freshwater"
+      ],
+      "rates": [
+        {
+          "id": "standard",
+          "label": "One dose (500 mL bottle, measuring cap)",
+          "amount": 1,
+          "amountUnit": "mL",
+          "perVolume": 10,
+          "perVolumeUnit": "gal_us",
+          "labelText": "use the measuring cap to dose (1 ml) per 10 gallons of water",
+          "isDefault": true
+        }
+      ],
+      "frequency": "Low light: once a week · Medium light: twice a week · High light: 3× a week",
+      "basis": "tank",
+      "notes": "120 mL bottle uses a dropper: 2 drops per gallon. Each 1 mL per 10 gal adds about 3 ppm nitrate. Aquarium Co-Op suggests 20–50 ppm nitrate for optimal plant growth.",
+      "sourceUrl": "https://www.aquariumcoop.com/products/easy-green-all-in-one-fertilizer"
+    },
+    {
+      "id": "aco-easy-iron",
+      "brand": "Aquarium Co-Op",
+      "name": "Easy Iron",
+      "category": "Planted Fertilizers",
+      "form": "liquid",
+      "waterTypes": [
+        "freshwater"
+      ],
+      "rates": [
+        {
+          "id": "standard",
+          "label": "One dose (500 mL bottle, measuring cap)",
+          "amount": 1,
+          "amountUnit": "mL",
+          "perVolume": 10,
+          "perVolumeUnit": "gal_us",
+          "labelText": "Using the measuring cap to dose (1 ml) per 10 gallons of water, 1-3 times a week",
+          "isDefault": true
+        }
+      ],
+      "frequency": "1–3 times a week",
+      "basis": "tank",
+      "notes": "Each 1 mL adds 0.26 ppm iron to 10 gallons. Start low; excess iron can contribute to hair algae.",
+      "sourceUrl": "https://www.aquariumcoop.com/products/easy-iron"
+    },
+    {
+      "id": "aco-easy-carbon",
+      "brand": "Aquarium Co-Op",
+      "name": "Easy Carbon",
+      "category": "Planted Fertilizers",
+      "form": "liquid",
+      "waterTypes": [
+        "freshwater"
+      ],
+      "rates": [
+        {
+          "id": "standard",
+          "label": "One pump (1 mL)",
+          "amount": 1,
+          "amountUnit": "mL",
+          "perVolume": 10,
+          "perVolumeUnit": "gal_us",
+          "labelText": "Each pump contains 1 milliliter of Easy Carbon. … Dose 1 pump per 10 gallons",
+          "isDefault": true
+        }
+      ],
+      "frequency": "Low light: every other day · Medium/high light: daily",
+      "basis": "tank",
+      "notes": "Liquid algae inhibitor (1.5% glutaraldehyde). Some plants such as Vallisneria and Anacharis are sensitive. Source: retailer listing of Aquarium Co-Op directions.",
+      "sourceUrl": "https://www.cleanaquarium.net/shop/Additives/Plant-Fertilizers/p/Aquarium-Co-Op-Easy-Carbon.htm"
+    },
+    {
+      "id": "seachem-equilibrium",
+      "brand": "Seachem",
+      "name": "Equilibrium",
+      "category": "Buffers / Remineralizers",
+      "form": "dry",
+      "waterTypes": [
+        "freshwater"
+      ],
+      "rates": [
+        {
+          "id": "standard",
+          "label": "Raise GH by 1 meq/L (3 dGH) in RO/DI water",
+          "amount": 16,
+          "amountUnit": "g",
+          "perVolume": 20,
+          "perVolumeUnit": "gal_us",
+          "labelText": "To raise mineral content/general hardness (GH) by 1 meq/L (3 dH), add 16 g (1 tablespoon) for every 80 L (20 US gallons)",
+          "isDefault": true
+        }
+      ],
+      "frequency": "When setting up or making water changes (add to new water)",
+      "basis": "new_water",
+      "notes": "Dose is based on DI/RO water; for other water measure GH first and add according to need. Do not use when replacing evaporated water.",
+      "sourceUrl": "https://www.seachem.com/equilibrium.php"
+    },
+    {
+      "id": "seachem-alkaline-buffer",
+      "brand": "Seachem",
+      "name": "Alkaline Buffer",
+      "category": "Buffers / Remineralizers",
+      "form": "dry",
+      "waterTypes": [
+        "freshwater"
+      ],
+      "rates": [
+        {
+          "id": "standard",
+          "label": "Standard dose (raises KH ~1 meq/L / 2.8 dKH)",
+          "amount": 6,
+          "amountUnit": "g",
+          "perVolume": 20,
+          "perVolumeUnit": "gal_us",
+          "labelText": "To increase pH, use 1 teaspoon (6 g) for every 80 L (20 US gallons) daily until desired pH is reached",
+          "isDefault": true
+        }
+      ],
+      "frequency": "Daily until desired pH/KH is reached",
+      "basis": "tank",
+      "notes": "Often paired with Acid Buffer to target a specific pH.",
+      "sourceUrl": "https://www.seachem.com/alkaline-buffer.php"
+    },
+    {
+      "id": "seachem-acid-buffer",
+      "brand": "Seachem",
+      "name": "Acid Buffer",
+      "category": "Buffers / Remineralizers",
+      "form": "dry",
+      "waterTypes": [
+        "freshwater"
+      ],
+      "rates": [
+        {
+          "id": "standard",
+          "label": "Standard dose (lowers KH ~0.2 meq/L / 0.6 dKH)",
+          "amount": 2,
+          "amountUnit": "g",
+          "perVolume": 20,
+          "perVolumeUnit": "gal_us",
+          "labelText": "To lower pH, use 1/4 teaspoon (2g) for every 80 L (20 US gallons) daily until desired pH is reached",
+          "isDefault": true
+        }
+      ],
+      "frequency": "Daily until desired pH is reached",
+      "basis": "tank",
+      "notes": "Larger doses may be needed in very hard (KH) or alkaline waters.",
+      "sourceUrl": "https://seachem.com/acid-buffer.php"
+    },
+    {
+      "id": "seachem-neutral-regulator",
+      "brand": "Seachem",
+      "name": "Neutral Regulator",
+      "category": "Buffers / Remineralizers",
+      "form": "dry",
+      "waterTypes": [
+        "freshwater"
+      ],
+      "rates": [
+        {
+          "id": "standard",
+          "label": "Standard dose (label range 10–20 US gal)",
+          "amount": 5,
+          "amountUnit": "g",
+          "perVolume": 20,
+          "perVolumeUnit": "gal_us",
+          "labelText": "Use 5 g (1 level teaspoon) for every 40–80 L (10–20 US gallons) once or twice a month",
+          "isDefault": true
+        }
+      ],
+      "frequency": "Once or twice a month (daily at first if alkalinity is high, until pH 7.0)",
+      "basis": "tank",
+      "notes": "Label gives a range (10–20 US gal per teaspoon); this calculator uses the 20 US gal end — adjust toward the stronger end if needed. Phosphate-based buffer.",
+      "sourceUrl": "https://www.seachem.com/neutral-regulator.php"
+    },
+    {
+      "id": "seachem-reef-advantage-calcium",
+      "brand": "Seachem",
+      "name": "Reef Advantage Calcium",
+      "category": "Reef 2-Part / Trace",
+      "form": "dry",
+      "waterTypes": [
+        "saltwater"
+      ],
+      "rates": [
+        {
+          "id": "beginner",
+          "label": "Beginner regimen (raises Ca ~12 mg/L)",
+          "amount": 5,
+          "amountUnit": "g",
+          "perVolume": 40,
+          "perVolumeUnit": "gal_us",
+          "labelText": "Use 5 g (1 level teaspoon) per 150 L (40 US gallons) twice a week.",
+          "isDefault": true
+        }
+      ],
+      "frequency": "Twice a week; adjust to hold calcium at 380–420 mg/L",
+      "basis": "tank",
+      "notes": "Dissolve in at least 250 mL freshwater. Do not exceed 10 g/150 L per day. Do not mix directly with carbonate supplements.",
+      "sourceUrl": "https://www.seachem.com/reef-adv-calcium.php"
+    },
+    {
+      "id": "seachem-reef-builder",
+      "brand": "Seachem",
+      "name": "Reef Builder",
+      "category": "Reef 2-Part / Trace",
+      "form": "dry",
+      "waterTypes": [
+        "saltwater"
+      ],
+      "rates": [
+        {
+          "id": "beginner",
+          "label": "Beginner regimen (raises alkalinity ~0.25 meq/L)",
+          "amount": 3,
+          "amountUnit": "g",
+          "perVolume": 40,
+          "perVolumeUnit": "gal_us",
+          "labelText": "Use 3 g (1/2 level teaspoon) per 150 L (40 US gallons) twice a week.",
+          "isDefault": true
+        }
+      ],
+      "frequency": "Twice a week; adjust to hold alkalinity at 3–6 meq/L (8–17 dKH)",
+      "basis": "tank",
+      "notes": "Dissolve in at least 250 mL freshwater. Do not exceed 12 g/150 L per day.",
+      "sourceUrl": "https://www.seachem.com/reef-builder.php"
+    },
+    {
+      "id": "seachem-reef-advantage-magnesium",
+      "brand": "Seachem",
+      "name": "Reef Advantage Magnesium",
+      "category": "Reef 2-Part / Trace",
+      "form": "dry",
+      "waterTypes": [
+        "saltwater"
+      ],
+      "rates": [
+        {
+          "id": "beginner",
+          "label": "Beginner regimen (raises Mg ~5 mg/L)",
+          "amount": 5,
+          "amountUnit": "g",
+          "perVolume": 20,
+          "perVolumeUnit": "gal_us",
+          "labelText": "Use 5 g (1 level teaspoon) per 80 L (20 gallons) twice a week.",
+          "isDefault": true
+        }
+      ],
+      "frequency": "Twice a week; adjust to hold magnesium at 1,200–1,350 mg/L",
+      "basis": "tank",
+      "notes": "Do not exceed 25 g/80 L per day.",
+      "sourceUrl": "https://www.seachem.com/reef-adv-magnesium.php"
+    },
+    {
+      "id": "seachem-reef-calcium",
+      "brand": "Seachem",
+      "name": "Reef Calcium (liquid)",
+      "category": "Reef 2-Part / Trace",
+      "form": "liquid",
+      "waterTypes": [
+        "saltwater"
+      ],
+      "rates": [
+        {
+          "id": "standard",
+          "label": "Standard dose (raises Ca ~3 mg/L per capful)",
+          "amount": 5,
+          "amountUnit": "mL",
+          "perVolume": 20,
+          "perVolumeUnit": "gal_us",
+          "labelText": "Add 1 capful (5 mL) per 80 L (20 US gallons) twice a week.",
+          "isDefault": true
+        }
+      ],
+      "frequency": "Twice a week",
+      "basis": "tank",
+      "notes": "Do not exceed 15 mL per 80 L (20 US gallons) per day.",
+      "sourceUrl": "https://www.seachem.com/reef-calcium.php"
+    },
+    {
+      "id": "seachem-reef-complete",
+      "brand": "Seachem",
+      "name": "Reef Complete",
+      "category": "Reef 2-Part / Trace",
+      "form": "liquid",
+      "waterTypes": [
+        "saltwater"
+      ],
+      "rates": [
+        {
+          "id": "standard",
+          "label": "Standard dose",
+          "amount": 5,
+          "amountUnit": "mL",
+          "perVolume": 20,
+          "perVolumeUnit": "gal_us",
+          "labelText": "Use 1 capful (5 mL) per 80 L (20 US gallons) twice a week",
+          "isDefault": true
+        }
+      ],
+      "frequency": "Twice a week",
+      "basis": "tank",
+      "notes": "Balanced calcium, magnesium, strontium.",
+      "sourceUrl": "https://www.seachem.com/reef-complete.php"
+    },
+    {
+      "id": "redsea-foundation-a",
+      "brand": "Red Sea",
+      "name": "Reef Foundation A (Ca/Sr)",
+      "category": "Reef 2-Part / Trace",
+      "form": "liquid",
+      "waterTypes": [
+        "saltwater"
+      ],
+      "rates": [
+        {
+          "id": "conc",
+          "label": "Raises calcium by 2 ppm",
+          "amount": 1,
+          "amountUnit": "mL",
+          "perVolume": 25,
+          "perVolumeUnit": "gal_us",
+          "labelText": "1mL will raise the Calcium level of 25 gallons by 2 ppm.",
+          "isDefault": true
+        }
+      ],
+      "frequency": "As needed to reach/maintain target calcium (dose to measured need)",
+      "basis": "tank",
+      "notes": "Concentration-based supplement: the calculated amount raises calcium by 2 ppm. Scale it by how many ppm you need to raise.",
+      "concentrationBased": true,
+      "sourceUrl": "https://www.bulkreefsupply.com/reef-foundation-a-ca-sr-red-sea.html"
+    },
+    {
+      "id": "redsea-foundation-b",
+      "brand": "Red Sea",
+      "name": "Reef Foundation B (KH/Alkalinity)",
+      "category": "Reef 2-Part / Trace",
+      "form": "liquid",
+      "waterTypes": [
+        "saltwater"
+      ],
+      "rates": [
+        {
+          "id": "conc",
+          "label": "Raises alkalinity by 0.1 dKH",
+          "amount": 1,
+          "amountUnit": "mL",
+          "perVolume": 25,
+          "perVolumeUnit": "gal_us",
+          "labelText": "Liquid supplement: 1ml will raise the Alk level of 100 liters (25 gal) by 0.036 meq/l (0.1dKH)",
+          "isDefault": true
+        }
+      ],
+      "frequency": "As needed to reach/maintain target alkalinity (dose to measured need)",
+      "basis": "tank",
+      "notes": "Concentration-based supplement: the calculated amount raises alkalinity by 0.1 dKH. Scale it by how much you need to raise.",
+      "concentrationBased": true,
+      "sourceUrl": "https://www.aquariumspecialty.com/red-sea-reef-foundation-b-alkalinity.html"
+    },
+    {
+      "id": "redsea-foundation-c",
+      "brand": "Red Sea",
+      "name": "Reef Foundation C (Mg)",
+      "category": "Reef 2-Part / Trace",
+      "form": "liquid",
+      "waterTypes": [
+        "saltwater"
+      ],
+      "rates": [
+        {
+          "id": "conc",
+          "label": "Raises magnesium by 1 ppm",
+          "amount": 1,
+          "amountUnit": "mL",
+          "perVolume": 25,
+          "perVolumeUnit": "gal_us",
+          "labelText": "Liquid supplement: 1ml will raise the magnesium level of 100 liters (25gal) by 1ppm",
+          "isDefault": true
+        }
+      ],
+      "frequency": "As needed to reach/maintain target magnesium (dose to measured need)",
+      "basis": "tank",
+      "notes": "Concentration-based supplement: the calculated amount raises magnesium by 1 ppm. Scale it by how many ppm you need to raise.",
+      "concentrationBased": true,
+      "sourceUrl": "https://www.liveaquaria.com/products/red-sea-reef-foundation-c-reef-supplement"
+    },
+    {
+      "id": "api-algaefix",
+      "brand": "API",
+      "name": "AlgaeFix",
+      "category": "Medications / Algae Control",
+      "form": "liquid",
+      "waterTypes": [
+        "freshwater"
+      ],
+      "rates": [
+        {
+          "id": "standard",
+          "label": "Standard dose",
+          "amount": 1,
+          "amountUnit": "mL",
+          "perVolume": 10,
+          "perVolumeUnit": "gal_us",
+          "labelText": "Add 1 ml for each 10 gallons (38 L) or 5 ml for each 50 gallons (190 L) of water.",
+          "isDefault": true
+        }
+      ],
+      "frequency": "Repeat every three days until algae is controlled",
+      "basis": "tank",
+      "notes": "Do not overdose. Not for use with freshwater crustaceans (shrimp, crabs, lobsters). Pesticide — follow the label exactly.",
+      "sourceUrl": "https://apifishcare.com/product/algaefix"
+    },
+    {
+      "id": "hikari-ich-x",
+      "brand": "Hikari",
+      "name": "Ich-X",
+      "category": "Medications / Algae Control",
+      "form": "liquid",
+      "waterTypes": [
+        "freshwater",
+        "saltwater"
+      ],
+      "rates": [
+        {
+          "id": "standard",
+          "label": "Aquarium dose",
+          "amount": 5,
+          "amountUnit": "mL",
+          "perVolume": 10,
+          "perVolumeUnit": "gal_us",
+          "labelText": "add one (1) teaspoon (~5 mL) of Ich-X to 10 gallons (38 L) of aquarium water.",
+          "isDefault": true
+        }
+      ],
+      "frequency": "Every 24 h (no more often than every 8 h); continue 3 days after visible signs cease",
+      "basis": "tank",
+      "notes": "Before the next dose do a 10–25% water change. Do not use with sulfur/sulfite-based conditioners. Do not use if the product was frozen. Calculate true water volume.",
+      "sourceUrl": "https://www.hikariusa.com/water_quality_folder/ich_x.html"
+    }
+  ]
+}
