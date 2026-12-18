@@ -72,6 +72,53 @@ The key design choice is that **data and math are kept apart from the UI**. \`un
 
 ---
 
+## Copy-paste starter prompts for a coding agent
+
+If you want to spin up an AI coding agent (Cursor, Claude Code, Codex, GitHub Copilot, etc.) to customize this repo or build your own version from scratch, start with one of the prompts below and fill in the `[bracketed]` spots.
+
+### Option A: Customize this repo for your own tanks
+
+Clone this repo, open the folder in your coding agent, and paste:
+
+```text
+Inspect this repository first (`README.md`, `data/chemicals.json`, `src/`, and `tests/`).
+I want to customize this aquarium tracker for my own setup:
+
+- My tank(s): [e.g., 75 US gal planted freshwater, 10 US gal betta tank]
+- Chemicals I actually use: [e.g., Seachem Prime, Easy Green, Seachem Equilibrium, API Root Tabs]
+- Preferred units: [e.g., US gallons, mL and drops for dosing, °F, ppm]
+- Extra metrics or features I want: [e.g., CO2 bubble count, light schedule, reminder checklist, livestock log]
+
+Please:
+1. Propose a short plan before editing files.
+2. Keep all conversion math, dosing calculations, and insight rules in pure modules outside the UI.
+3. For any chemical you add to `data/chemicals.json`, look up the manufacturer's dosing instructions and include the exact label wording and source URL — never guess a dose.
+4. Update or add unit tests in `tests/` for every new calculation or rule, and run `node --test tests/*.test.js` until all tests pass.
+5. Verify the app loads with zero console errors on both desktop and phone widths, then summarize what changed.
+```
+
+### Option B: Build your own version from scratch
+
+Open an empty folder in your coding agent and paste:
+
+```text
+Build an aquarium tracking app for [platform: static web app for GitHub Pages / SwiftUI iOS / Kotlin Android / React Native / desktop].
+
+Core requirements:
+1. Tank profiles: support [freshwater / planted / reef / brackish] tanks with volume in US gal, UK gal, or liters, plus customizable target water parameter ranges. Preload one realistic demo tank with 4 weeks of sample logs so charts and insights work immediately, plus a "Start fresh" reset option.
+2. Chemicals & dosing: let me enter the chemicals I use and look up recommended dosing rates. Include a structured `chemicals.json` catalog of [20+] common aquarium products with verified manufacturer dosing rates, label text, frequency, and source URLs (never invent a dose; flag anything unverified and remind the user to check their bottle label). Calculate doses for both full-tank volume and water-change volume, and include a label-text parser so I can paste instructions from any bottle not in the catalog.
+3. Measurement converter: convert between common and uncommon aquarium units — volume (US/UK gal, L, mL, fl oz, cu in), liquid dosing (mL, drops, capfuls, tsp, tbsp, µL), dry mass (g, mg, oz), hardness/chemistry (ppm, mg/L, dKH, dGH, meq/L, gpg, µS/cm ↔ TDS), salinity (SG, ppt, PSU), temperature (°F/°C/K), plus a "X per Y volume" dosing ratio calculator.
+4. Water metrics & recommendations: log water parameters and maintenance events over time, plot trend charts with shaded target bands, and build a rules engine that analyzes both latest values and multi-week trends to recommend concrete actions (e.g., ammonia/nitrite emergency alerts, rising nitrate with suggested water-change %, dropping KH/alkalinity warnings, temperature swings, and overdue maintenance).
+
+Engineering rules:
+- Separate pure data/math/rules modules from the UI so the logic is easy to test and port to other platforms.
+- Persist data locally with JSON export/import.
+- Write automated unit tests covering unit conversions (including round-trips), dosing math, label parsing, and recommendation rules, and run them before finishing.
+- Verify the UI at desktop and mobile sizes with zero console errors, and include a clear README with setup instructions.
+```
+
+---
+
 ## Step-by-step AI-assisted development playbook
 
 This is the workflow used to build this demo. It works with any capable AI coding assistant.
